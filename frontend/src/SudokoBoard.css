@@ -1,0 +1,91 @@
+.sudoku-board-container {
+  display: flex;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 30px;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+}
+
+.sudoku-board {
+  display: inline-block;
+  border: 3px solid #333;
+  background: white;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.row {
+  display: flex;
+}
+
+.cell-wrapper {
+  position: relative;
+  width: 55px;
+  height: 55px;
+}
+
+.cell {
+  width: 100%;
+  height: 100%;
+  border: 1px solid #ddd;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  outline: none;
+  transition: all 0.2s ease;
+  background: white;
+  color: #333;
+}
+
+.cell:focus {
+  background: #e3f2fd;
+  border: 2px solid #2196F3;
+  z-index: 10;
+}
+
+.cell.original {
+  background: #f5f5f5;
+  color: #000;
+  font-weight: 900;
+}
+
+.cell.solved {
+  background: #c8e6c9;
+  color: #2e7d32;
+  animation: fillIn 0.3s ease;
+}
+
+.cell.right-border {
+  border-right: 2px solid #333;
+}
+
+.cell.bottom-border {
+  border-bottom: 2px solid #333;
+}
+
+.cell:disabled {
+  cursor: not-allowed;
+}
+
+.domain-hint {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  font-size: 0.6rem;
+  color: #666;
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 50px;
+}
+
+@keyframes fillIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
