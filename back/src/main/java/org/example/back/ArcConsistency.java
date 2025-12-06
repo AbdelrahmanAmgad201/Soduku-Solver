@@ -32,12 +32,14 @@ public class ArcConsistency {
         private int totalIterations;
         private boolean solved;
         private String message;
+        private long executionTime;
 
         public ArcConsistencyResult() {
             this.steps = new ArrayList<>();
             this.domainSnapshots = new ArrayList<>();
             this.totalRevisions = 0;
             this.totalIterations = 0;
+            this.executionTime = 0;
         }
     }
 
@@ -56,6 +58,8 @@ public class ArcConsistency {
 
     // Main solve method - uses AC-3 + backtracking for complete solution
     public ArcConsistencyResult solve(Board board) {
+        long startTime = System.currentTimeMillis();
+        
         ArcConsistencyResult result = new ArcConsistencyResult();
         result.finalBoard = copyBoard(board);
 
@@ -151,6 +155,10 @@ public class ArcConsistency {
         result.steps.add("║  Total AC-3 iterations: " + String.format("%-42s", result.totalIterations) + "║");
         result.steps.add("║  Total arc revisions: " + String.format("%-44s", result.totalRevisions) + "║");
         result.steps.add("║  Final status: " + String.format("%-49s", (result.solved ? "SOLVED ✓" : "UNSOLVED ✗")) + "║");
+        
+        long endTime = System.currentTimeMillis();
+        result.executionTime = endTime - startTime;
+        result.steps.add("║  Execution time: " + String.format("%-45s", result.executionTime + " ms") + "║");
         result.steps.add("╚════════════════════════════════════════════════════════════════╝");
 
         return result;

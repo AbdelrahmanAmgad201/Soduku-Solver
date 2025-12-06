@@ -397,6 +397,12 @@ export default function SudokuApp() {
                     </div>
                     <div style={{ fontSize: '12px', color: '#6b7280', fontWeight: '600' }}>Revisions</div>
                   </div>
+                  <div style={{ background: '#dbeafe', borderRadius: '8px', padding: '16px', textAlign: 'center' }}>
+                    <div style={{ fontSize: '32px', fontWeight: 'bold', color: '#0284c7' }}>
+                      {arcInfo.executionTime || 0}ms
+                    </div>
+                    <div style={{ fontSize: '12px', color: '#6b7280', fontWeight: '600' }}>Time</div>
+                  </div>
                 </div>
 
                 <div style={{
